@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mayspring Farm — Grown with Intention</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════════
+   TOKENS & RESET
+══════════════════════════════════════════ */
+:root {
+  --ink:        #1c1712;
+  --bark:       #3d2b1a;
+  --soil:       #6b4226;
+  --clay:       #a0622a;
+  --straw:      #c9933a;
+  --harvest:    #e8b84b;
+  --sage:       #5a7a4a;
+  --moss:       #3d5c30;
+  --fern:       #7a9e6a;
+  --parchment:  #f5f0e4;
+  --cream:      #faf7ef;
+  --linen:      #ede8d8;
+  --mist:       #ddd8c6;
+  --white:      #ffffff;
+
+  --ff-display: 'DM Serif Display', Georgia, serif;
+  --ff-body:    'Crimson Pro', Georgia, serif;
+  --ff-mono:    'DM Mono', monospace;
+
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:    cubic-bezier(0.7, 0, 0.84, 0);
+  --ease:       cubic-bezier(0.4, 0, 0.2, 1);
+
+  --nav-h: 72px;
+  --max:   1160px;
+  --r:     4px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--ff-body);
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+button { cursor: pointer; font-family: inherit; }
+a { text-decoration: none; color: inherit; }
+
+/* ══════════════════════════════════════════
+   PAGE SYSTEM
+══════════════════════════════════════════ */
+.page { display: none; }
+.page.active { display: block; animation: pgIn .45s var(--ease-out) both; }
+@keyframes pgIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════
+   HEADER / NAV
+══════════════════════════════════════════ */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  height: var(--nav-h);
+  display: flex; align-items: center;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+  background: rgba(250,247,239,0.88);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid rgba(61,43,26,.08);
+  transition: background .3s var(--ease), box-shadow .3s var(--ease);
+}
+.site-header.scrolled {
+  background: rgba(250,247,239,0.97);
+  box-shadow: 0 2px 32px rgba(28,23,18,.09);
+}
+.header-inner {
+  width: 100%; max-width: var(--max); margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+/* Logo */
+.logo {
+  display: flex; align-items: center; gap: .6rem;
+  cursor: pointer; user-select: none;
+}
+.logo-mark {
+  width: 38px; height: 38px;
+  background: var(--moss);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  transition: transform .4s var(--ease-out);
+}
+.logo:hover .logo-mark { transform: rotate(-15deg) scale(1.08); }
+.logo-name {
+  font-family: var(--ff-display);
+  font-size: 1.15rem;
+  color: var(--bark);
+  line-height: 1.1;
+}
+.logo-name small {
+  display: block;
+  font-family: var(--ff-mono);
+  font-size: .55rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+
+/* Desktop nav */
+.nav-links {
+  display: flex; align-items: center; gap: .25rem;
+  list-style: none;
+}
+.nav-links li button {
+  background: none; border: none; padding: .5rem 1rem;
+  font-family: var(--ff-mono); font-size: .72rem;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--soil);
+  border-radius: var(--r);
+  transition: background .2s, color .2s;
+  position: relative;
+}
+.nav-links li button::after {
+  content: '';
+  position: absolute; bottom: 4px; left: 50%; right: 50%;
+  height: 2px; background: var(--straw);
+  border-radius: 2px;
+  transition: left .3s var(--ease-out), right .3s var(--ease-out);
+}
+.nav-links li button:hover::after,
+.nav-links li button.active::after { left: 16px; right: 16px; }
+.nav-links li button:hover { color: var(--bark); background: var(--linen); }
+.nav-links li button.active { color: var(--moss); }
+
+/* CTA */
+.nav-cta {
+  margin-left: .75rem;
+  background: var(--moss) !important;
+  color: var(--cream) !important;
+  padding: .55rem 1.4rem !important;
+  border-radius: 100px !important;
+  transition: background .2s, transform .2s !important;
+}
+.nav-cta:hover { background: var(--bark) !important; transform: translateY(-1px) !important; }
+.nav-cta::after { display: none !important; }
+
+/* Hamburger */
+.burger {
+  display: none;
+  flex-direction: column; gap: 5px;
+  background: none; border: none; padding: 4px;
+}
+.burger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--bark); border-radius: 2px;
+  transition: transform .3s var(--ease-out), opacity .2s;
+}
+.burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile drawer */
+.mobile-nav {
+  display: none;
+  position: fixed; top: var(--nav-h); left: 0; right: 0; z-index: 890;
+  background: var(--parchment);
+  border-bottom: 1px solid var(--linen);
+  padding: 1.5rem clamp(1.25rem,4vw,3rem) 2rem;
+  flex-direction: column; gap: .25rem;
+  box-shadow: 0 12px 40px rgba(28,23,18,.12);
+}
+.mobile-nav.open { display: flex; animation: slideDown .35s var(--ease-out) both; }
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.mobile-nav button {
+  background: none; border: none;
+  font-family: var(--ff-mono); font-size: .8rem;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--soil); padding: .85rem 1rem;
+  border-radius: var(--r); text-align: left;
+  transition: background .2s, color .2s;
+}
+.mobile-nav button:hover { background: var(--linen); color: var(--bark); }
+.mobile-nav .m-cta {
+  margin-top: .75rem;
+  background: var(--moss); color: var(--cream);
+  border-radius: 100px; text-align: center;
+}
+
+/* ══════════════════════════════════════════
+   SHARED UTILITIES
+══════════════════════════════════════════ */
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 clamp(1.25rem,4vw,3rem); }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: var(--ff-mono); font-size: .68rem;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--clay);
+}
+.eyebrow::before {
+  content: ''; width: 20px; height: 1.5px;
+  background: var(--straw); flex-shrink: 0;
+}
+
+.display-title {
+  font-family: var(--ff-display);
+  font-size: clamp(2.4rem,5.5vw,4.2rem);
+  line-height: 1.05;
+  color: var(--bark);
+  margin-top: .5rem;
+}
+.display-title em { font-style: italic; color: var(--moss); }
+
+.body-lead {
+  font-size: clamp(1.05rem,2vw,1.2rem);
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--soil);
+  max-width: 52ch;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: var(--ff-mono); font-size: .72rem;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: .8rem 1.8rem;
+  border: none; border-radius: 100px;
+  cursor: pointer;
+  transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out), background .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-dark {
+  background: var(--bark); color: var(--cream);
+  box-shadow: 0 4px 20px rgba(61,43,26,.25);
+}
+.btn-dark:hover { background: var(--ink); box-shadow: 0 8px 32px rgba(28,23,18,.3); }
+.btn-outline {
+  background: transparent; color: var(--bark);
+  border: 1.5px solid var(--bark);
+}
+.btn-outline:hover { background: var(--bark); color: var(--cream); }
+.btn-green {
+  background: var(--moss); color: var(--cream);
+  box-shadow: 0 4px 20px rgba(61,92,48,.28);
+}
+.btn-green:hover { background: var(--bark); box-shadow: 0 8px 32px rgba(28,23,18,.28); }
+.btn-harvest {
+  background: var(--harvest); color: var(--bark);
+  box-shadow: 0 4px 20px rgba(232,184,75,.3);
+}
+.btn-harvest:hover { background: var(--straw); box-shadow: 0 8px 28px rgba(201,147,58,.35); }
+
+/* Divider */
+.rule {
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, var(--straw), transparent);
+  margin: 1rem 0;
+  border: none;
+}
+
+/* Tag pill */
+.tag {
+  display: inline-block;
+  font-family: var(--ff-mono); font-size: .62rem;
+  letter-spacing: .14em; text-transform: uppercase;
+  padding: .2rem .7rem; border-radius: 100px;
+  background: var(--linen); color: var(--soil);
+}
+
+/* Reveal animation (JS-driven) */
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .7s var(--ease-out), transform .7s var(--ease-out);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ══════════════════════════════════════════
+   HOME — HERO
+══════════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  overflow: hidden;
+  padding-top: var(--nav-h);
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to top, rgba(28,23,18,.82) 0%, rgba(28,23,18,.4) 45%, rgba(28,23,18,.1) 100%),
+    url('https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=1800&q=85&auto=format&fit=crop') center/cover no-repeat;
+  transform: scale(1.04);
+  animation: heroScale 20s ease-in-out infinite alternate;
+}
+@keyframes heroScale {
+  from { transform: scale(1.04); }
+  to   { transform: scale(1.09); }
+}
+
+/* Grain overlay */
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  opacity: .35;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 0 clamp(1.25rem,4vw,3rem) clamp(3rem,6vw,5rem);
+  max-width: var(--max); margin: 0 auto; width: 100%;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: var(--ff-mono); font-size: .65rem;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(232,184,75,.9);
+  border: 1px solid rgba(232,184,75,.3);
+  padding: .35rem .9rem; border-radius: 100px;
+  margin-bottom: 1.25rem;
+  animation: fadeUp .8s .1s var(--ease-out) both;
+}
+
+.hero-title {
+  font-family: var(--ff-display);
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  line-height: 1.0;
+  color: var(--cream);
+  margin-bottom: 1.25rem;
+  max-width: 14ch;
+  animation: fadeUp .8s .25s var(--ease-out) both;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--harvest);
+}
+
+.hero-sub {
+  font-size: clamp(1rem,2vw,1.15rem);
+  font-weight: 300; line-height: 1.75;
+  color: rgba(250,247,239,.72);
+  max-width: 44ch;
+  margin-bottom: 2.25rem;
+  animation: fadeUp .8s .4s var(--ease-out) both;
+}
+
+.hero-actions {
+  display: flex; gap: .875rem; flex-wrap: wrap;
+  animation: fadeUp .8s .55s var(--ease-out) both;
+}
+
+/* Scroll cue */
+.hero-scroll-cue {
+  position: absolute; bottom: 2.5rem; right: clamp(1.25rem,4vw,3rem);
+  z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  animation: fadeUp .8s .9s var(--ease-out) both;
+}
+.hero-scroll-cue span {
+  font-family: var(--ff-mono); font-size: .58rem;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(250,247,239,.45);
+  writing-mode: vertical-rl;
+}
+.hero-scroll-cue::after {
+  content: '';
+  display: block; width: 1px; height: 48px;
+  background: linear-gradient(to bottom, rgba(250,247,239,.4), transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0%,100% { transform: scaleY(1); opacity: 1; }
+  50%      { transform: scaleY(.5); opacity: .4; }
+}
+
+/* Hero stats bar */
+.hero-stats {
+  display: flex; gap: 2rem;
+  margin-top: 3rem; padding-top: 2rem;
+  border-top: 1px solid rgba(250,247,239,.12);
+  animation: fadeUp .8s .7s var(--ease-out) both;
+  flex-wrap: wrap;
+}
+.hero-stat-num {
+  font-family: var(--ff-display);
+  font-size: 2rem; color: var(--harvest);
+  display: block; line-height: 1;
+}
+.hero-stat-label {
+  font-family: var(--ff-mono); font-size: .6rem;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(250,247,239,.5);
+  margin-top: .25rem; display: block;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════
+   HOME — ABOUT BAND
+══════════════════════════════════════════ */
+.about-band {
+  background: var(--bark);
+  padding: 5rem 0;
+  overflow: hidden;
+}
+.about-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+}
+.about-img-cluster {
+  position: relative; padding-bottom: 3rem; padding-right: 3rem;
+}
+.about-img-main {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 24px 64px rgba(0,0,0,.35);
+}
+.about-img-secondary {
+  position: absolute; bottom: 0; right: 0;
+  width: 52%; aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 2px;
+  border: 4px solid var(--bark);
+  box-shadow: 0 12px 40px rgba(0,0,0,.35);
+}
+.about-year-badge {
+  position: absolute; top: -1rem; left: -1rem;
+  width: 88px; height: 88px;
+  background: var(--harvest);
+  border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 8px 24px rgba(232,184,75,.4);
+}
+.about-year-badge strong {
+  font-family: var(--ff-display); font-size: 1.4rem; color: var(--bark); line-height: 1;
+}
+.about-year-badge span {
+  font-family: var(--ff-mono); font-size: .5rem;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--soil);
+}
+.about-text .eyebrow { color: var(--straw); }
+.about-text .eyebrow::before { background: var(--straw); }
+.about-text .display-title { color: var(--cream); font-size: clamp(2rem,4vw,3.2rem); }
+.about-text .display-title em { color: var(--harvest); }
+.about-text .body-lead { color: rgba(250,247,239,.7); max-width: 44ch; margin: 1.25rem 0 2rem; }
+.about-fact {
+  display: flex; gap: 1rem; align-items: flex-start;
+  margin-bottom: 1rem;
+}
+.about-fact-icon {
+  width: 40px; height: 40px; flex-shrink: 0;
+  background: rgba(250,247,239,.06);
+  border: 1px solid rgba(250,247,239,.12);
+  border-radius: var(--r);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+}
+.about-fact-text strong {
+  display: block; color: var(--harvest);
+  font-size: .85rem; font-weight: 600;
+}
+.about-fact-text span {
+  color: rgba(250,247,239,.55); font-size: .9rem; font-weight: 300;
+}
+
+/* ══════════════════════════════════════════
+   HOME — PRODUCE SHOWCASE
+══════════════════════════════════════════ */
+.produce-section { padding: 6rem 0; background: var(--cream); }
+.produce-header { text-align: center; max-width: 52ch; margin: 0 auto 3.5rem; }
+.produce-header .eyebrow { justify-content: center; }
+.produce-header .eyebrow::before { display: none; }
+
+.produce-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.produce-card {
+  background: var(--white);
+  border: 1px solid var(--linen);
+  border-radius: 2px;
+  overflow: hidden;
+  transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out);
+  cursor: default;
+}
+.produce-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(61,43,26,.13);
+}
+.produce-card-img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover;
+  transition: transform .6s var(--ease-out);
+}
+.produce-card:hover .produce-card-img { transform: scale(1.04); }
+.produce-card-img-wrap { overflow: hidden; }
+.produce-card-body { padding: 1.5rem; }
+.produce-emoji { font-size: 1.6rem; display: block; margin-bottom: .5rem; }
+.produce-card-body h3 {
+  font-family: var(--ff-display); font-size: 1.35rem;
+  color: var(--bark); margin-bottom: .5rem;
+}
+.produce-card-body p {
+  font-size: .95rem; font-weight: 300; line-height: 1.65;
+  color: var(--soil);
+}
+
+/* ══════════════════════════════════════════
+   HOME — CTA STRIP
+══════════════════════════════════════════ */
+.cta-strip {
+  position: relative; overflow: hidden;
+  padding: 6rem 0;
+  background: var(--moss);
+}
+.cta-strip-bg {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1560493676-04071894b217?w=1400&q=75&auto=format') center/cover no-repeat;
+  opacity: .14;
+}
+.cta-strip-inner {
+  position: relative; z-index: 1;
+  text-align: center; max-width: 52ch; margin: 0 auto;
+  padding: 0 clamp(1.25rem,4vw,3rem);
+}
+.cta-strip h2 {
+  font-family: var(--ff-display);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  color: var(--cream); margin-bottom: 1rem;
+}
+.cta-strip h2 em { font-style: italic; color: var(--harvest); }
+.cta-strip p {
+  font-size: 1.1rem; font-weight: 300; color: rgba(250,247,239,.72);
+  margin-bottom: 2rem;
+}
+.cta-strip-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ══════════════════════════════════════════
+   PAGE HERO (Services & Contact)
+══════════════════════════════════════════ */
+.inner-hero {
+  position: relative;
+  padding: calc(var(--nav-h) + 5rem) 0 5rem;
+  overflow: hidden;
+  background: var(--bark);
+}
+.inner-hero-bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  opacity: .18;
+}
+.inner-hero-content { position: relative; z-index: 1; }
+.inner-hero .eyebrow { color: var(--straw); }
+.inner-hero .eyebrow::before { background: var(--straw); }
+.inner-hero .display-title { color: var(--cream); }
+.inner-hero .display-title em { color: var(--harvest); }
+.inner-hero .body-lead { color: rgba(250,247,239,.65); margin-top: 1rem; }
+
+/* ══════════════════════════════════════════
+   SERVICES — GRID
+══════════════════════════════════════════ */
+.services-section { padding: 6rem 0; background: var(--cream); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.service-card {
+  background: var(--white);
+  border: 1px solid var(--linen);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out);
+}
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(61,43,26,.12);
+}
+.service-card-img-wrap { overflow: hidden; }
+.service-card-img {
+  width: 100%; aspect-ratio: 16/9; object-fit: cover;
+  transition: transform .6s var(--ease-out);
+}
+.service-card:hover .service-card-img { transform: scale(1.04); }
+.service-card-body {
+  padding: 1.75rem; flex: 1; display: flex; flex-direction: column;
+}
+.service-icon {
+  width: 52px; height: 52px;
+  background: var(--linen); border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 1.25rem;
+  transition: background .3s;
+}
+.service-card:hover .service-icon { background: var(--parchment); }
+.service-card-body h3 {
+  font-family: var(--ff-display); font-size: 1.5rem;
+  color: var(--bark); margin-bottom: .625rem;
+}
+.service-card-body p {
+  font-size: .97rem; font-weight: 300; line-height: 1.7;
+  color: var(--soil); flex: 1;
+}
+.service-card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 1.25rem; padding-top: 1.25rem;
+  border-top: 1px solid var(--linen);
+}
+.service-link {
+  font-family: var(--ff-mono); font-size: .65rem;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--moss); display: flex; align-items: center; gap: .35rem;
+  transition: gap .25s var(--ease-out), color .2s;
+  background: none; border: none;
+}
+.service-link:hover { color: var(--bark); gap: .65rem; }
+.service-link svg { transition: transform .25s var(--ease-out); }
+.service-link:hover svg { transform: translateX(3px); }
+
+/* ══════════════════════════════════════════
+   SERVICES — WHY BAND
+══════════════════════════════════════════ */
+.why-band { background: var(--parchment); padding: 6rem 0; }
+.why-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2rem; margin-top: 3rem;
+}
+.why-item {
+  padding: 2rem; background: var(--white);
+  border: 1px solid var(--linen); border-radius: 2px;
+  text-align: center;
+  transition: box-shadow .3s;
+}
+.why-item:hover { box-shadow: 0 12px 40px rgba(61,43,26,.09); }
+.why-icon { font-size: 2.25rem; display: block; margin-bottom: 1rem; }
+.why-item h4 {
+  font-family: var(--ff-display); font-size: 1.2rem;
+  color: var(--bark); margin-bottom: .5rem;
+}
+.why-item p { font-size: .92rem; font-weight: 300; line-height: 1.65; color: var(--soil); }
+
+/* ══════════════════════════════════════════
+   CONTACT PAGE
+══════════════════════════════════════════ */
+.contact-section { padding: 6rem 0; background: var(--cream); }
+.contact-grid {
+  display: grid; grid-template-columns: 5fr 7fr;
+  gap: 5rem; align-items: start;
+}
+
+/* Info column */
+.contact-info h3 {
+  font-family: var(--ff-display); font-size: 1.8rem;
+  color: var(--bark); margin-bottom: 1rem;
+}
+.contact-info .body-lead { font-size: 1rem; margin-bottom: 2rem; }
+
+.info-block {
+  display: flex; gap: 1rem; align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+.info-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: var(--linen); border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+.info-label {
+  font-family: var(--ff-mono); font-size: .62rem;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--clay); display: block; margin-bottom: .2rem;
+}
+.info-value { font-size: 1rem; color: var(--bark); font-weight: 400; }
+
+.social-strip { display: flex; gap: .625rem; margin-top: 2rem; }
+.social-btn {
+  width: 40px; height: 40px;
+  border: 1.5px solid var(--mist);
+  border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--ff-mono); font-size: .75rem;
+  color: var(--soil);
+  transition: background .2s, border-color .2s, color .2s, transform .2s;
+  cursor: pointer; background: none;
+}
+.social-btn:hover {
+  background: var(--bark); border-color: var(--bark);
+  color: var(--cream); transform: translateY(-2px);
+}
+
+/* Form */
+.contact-form-box {
+  background: var(--white);
+  border: 1px solid var(--linen);
+  border-radius: 2px;
+  padding: 2.5rem;
+  box-shadow: 0 8px 40px rgba(61,43,26,.07);
+}
+.contact-form-box h3 {
+  font-family: var(--ff-display); font-size: 1.6rem;
+  color: var(--bark); margin-bottom: .375rem;
+}
+.form-desc { font-size: .9rem; color: var(--soil); margin-bottom: 2rem; font-weight: 300; }
+
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { margin-bottom: 1.25rem; }
+.form-group label {
+  display: block; font-family: var(--ff-mono); font-size: .62rem;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--clay); margin-bottom: .45rem;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%; padding: .75rem 1rem;
+  font-family: var(--ff-body); font-size: 1rem;
+  color: var(--ink); background: var(--parchment);
+  border: 1.5px solid var(--mist); border-radius: var(--r);
+  outline: none; appearance: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--moss);
+  box-shadow: 0 0 0 3px rgba(90,122,74,.14);
+}
+.form-group textarea { resize: vertical; min-height: 140px; }
+.form-submit { width: 100%; justify-content: center; border-radius: var(--r); }
+
+/* Success */
+.form-success {
+  display: none; text-align: center; padding: 2rem 1rem;
+}
+.form-success .success-icon { font-size: 3.5rem; display: block; margin-bottom: 1rem; }
+.form-success h4 {
+  font-family: var(--ff-display); font-size: 1.6rem; color: var(--bark); margin-bottom: .5rem;
+}
+.form-success p { color: var(--soil); font-size: 1rem; font-weight: 300; }
+
+/* ══════════════════════════════════════════
+   MAP SECTION
+══════════════════════════════════════════ */
+.map-section { background: var(--parchment); padding: 6rem 0; }
+.map-header { margin-bottom: 2.5rem; }
+.map-frame {
+  position: relative; overflow: hidden; border-radius: 2px;
+  aspect-ratio: 21/8;
+  box-shadow: 0 16px 60px rgba(61,43,26,.15);
+  background:
+    linear-gradient(to bottom, rgba(61,92,48,.5) 0%, rgba(61,43,26,.65) 100%),
+    url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1600&q=80&auto=format') center/cover no-repeat;
+}
+.map-overlay {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: .75rem;
+}
+.map-pin-icon { font-size: 2.75rem; animation: pinBounce 2.4s ease-in-out infinite; }
+@keyframes pinBounce {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+.map-pin-label {
+  background: rgba(250,247,239,.95);
+  border-radius: 100px; padding: .5rem 1.5rem;
+  display: flex; flex-direction: column; align-items: center;
+}
+.map-pin-label strong {
+  font-family: var(--ff-display); font-size: 1.1rem; color: var(--bark);
+}
+.map-pin-label span {
+  font-family: var(--ff-mono); font-size: .6rem;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--clay);
+}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+.site-footer {
+  background: var(--ink);
+  padding: 4rem 0 2rem;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr;
+  gap: 4rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(250,247,239,.07);
+  margin-bottom: 2rem;
+}
+.footer-brand .logo-name { font-size: 1.3rem; color: var(--cream); }
+.footer-brand .logo-name small { color: var(--straw); }
+.footer-brand p {
+  font-size: .92rem; font-weight: 300; line-height: 1.7;
+  color: rgba(250,247,239,.45); margin: 1rem 0 1.5rem;
+}
+.footer-col-title {
+  font-family: var(--ff-mono); font-size: .62rem;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--straw); margin-bottom: 1rem;
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: .5rem; }
+.footer-links li button {
+  background: none; border: none;
+  font-family: var(--ff-body); font-size: .95rem; font-weight: 300;
+  color: rgba(250,247,239,.5);
+  transition: color .2s; padding: 0;
+}
+.footer-links li button:hover { color: var(--cream); }
+.footer-links li span {
+  font-size: .9rem; font-weight: 300; color: rgba(250,247,239,.45);
+}
+.footer-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap;
+}
+.footer-bottom p {
+  font-family: var(--ff-mono); font-size: .6rem;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(250,247,239,.25);
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 960px) {
+  .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .about-img-cluster { display: none; }
+  .produce-grid { grid-template-columns: repeat(2,1fr); }
+  .services-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: repeat(2,1fr); }
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .footer-brand { grid-column: 1/-1; }
+  .map-frame { aspect-ratio: 4/3; }
+}
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .burger { display: flex; }
+  .produce-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 1.25rem; }
+  .form-row-2 { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <div class="logo" onclick="goto('home')">
+      <div class="logo-mark">🌾</div>
+      <span class="logo-name">
+        Maysprings
+        <small>Farm &amp; Produce · Est. 1991</small>
+      </span>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><button id="nav-home"     onclick="goto('home')"     class="active">Home</button></li>
+        <li><button id="nav-services" onclick="goto('services')">Services</button></li>
+        <li><button id="nav-contact"  onclick="goto('contact')"  class="nav-cta">Contact Us</button></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burgerBtn" onclick="toggleMobile()" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile nav -->
+<nav class="mobile-nav" id="mobileNav">
+  <button onclick="goto('home');toggleMobile()">Home</button>
+  <button onclick="goto('services');toggleMobile()">Services</button>
+  <button class="m-cta" onclick="goto('contact');toggleMobile()">Contact Us</button>
+</nav>
+
+
+<!-- ═══════════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content wrap">
+      <div class="hero-badge">🌿 &nbsp;100% Natural · Locally Grown</div>
+      <h1 class="hero-title">
+        Where Good Food<br>Begins at the <em>Root</em>
+      </h1>
+      <p class="hero-sub">
+        Three generations of honest farming in the heart of Nigeria. We grow what we eat,
+        and share what we grow — with love for the land and pride in every harvest.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-harvest" onclick="goto('services')">Explore Our Farm ↘</button>
+        <button class="btn btn-outline" style="border-color:rgba(250,247,239,.45);color:var(--cream)" onclick="goto('contact')">Get in Touch</button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span class="hero-stat-num">350+</span>
+          <span class="hero-stat-label">Acres of farmland</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">33</span>
+          <span class="hero-stat-label">Years of growing</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">1,400</span>
+          <span class="hero-stat-label">Families served</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">100%</span>
+          <span class="hero-stat-label">Chemical-free</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-cue"><span>Scroll</span></div>
+  </section>
+
+  <!-- About band -->
+  <section class="about-band">
+    <div class="wrap">
+      <div class="about-inner">
+        <div class="about-img-cluster reveal">
+          <img class="about-img-main"
+               src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80&auto=format"
+               alt="Farmer in field" loading="lazy"/>
+          <img class="about-img-secondary"
+               src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=600&q=80&auto=format"
+               alt="Chickens on farm" loading="lazy"/>
+          <div class="about-year-badge">
+            <strong>1991</strong>
+            <span>Founded</span>
+          </div>
+        </div>
+        <div class="about-text reveal">
+          <span class="eyebrow">Our Story</span>
+          <h2 class="display-title">Rooted in Tradition, <em>Growing</em> with Purpose</h2>
+          <p class="body-lead">
+            What began as a modest family plot in Ogun State has become one of the region's most
+            trusted sources of fresh, wholesome produce. We've never forgotten where we came from —
+            or who we grow for.
+          </p>
+          <div class="about-fact">
+            <div class="about-fact-icon">🌱</div>
+            <div class="about-fact-text">
+              <strong>Soil-first Farming</strong>
+              <span>Compost-enriched fields, zero synthetic pesticides, regenerative rotation cycles.</span>
+            </div>
+          </div>
+          <div class="about-fact">
+            <div class="about-fact-icon">🤝</div>
+            <div class="about-fact-text">
+              <strong>Community Partnership</strong>
+              <span>Working with 40+ local co-ops, schools, and market vendors across Lagos State.</span>
+            </div>
+          </div>
+          <div class="about-fact">
+            <div class="about-fact-icon">♻️</div>
+            <div class="about-fact-text">
+              <strong>Zero-Waste Operations</strong>
+              <span>Rainwater harvesting, solar-powered cold storage, and bio-waste composting.</span>
+            </div>
+          </div>
+          <button class="btn btn-harvest" style="margin-top:1.5rem" onclick="goto('services')">See What We Offer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produce showcase -->
+  <section class="produce-section">
+    <div class="wrap">
+      <div class="produce-header reveal">
+        <span class="eyebrow">From Our Land</span>
+        <h2 class="display-title" style="text-align:center">What We<br><em>Grow &amp; Raise</em></h2>
+        <p class="body-lead" style="margin:1rem auto 0;text-align:center">
+          Every item is harvested at the peak of freshness and delivered with care directly to your table.
+        </p>
+      </div>
+      <div class="produce-grid">
+        <div class="produce-card reveal">
+          <div class="produce-card-img-wrap">
+            <img class="produce-card-img"
+                 src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=700&q=80&auto=format"
+                 alt="Vegetables and crops" loading="lazy"/>
+          </div>
+          <div class="produce-card-body">
+            <span class="produce-emoji">🌽</span>
+            <h3>Seasonal Crops</h3>
+            <p>Maize, cassava, yam, tomatoes, peppers, and leafy greens — grown in cycle with the seasons to maintain peak soil health.</p>
+          </div>
+        </div>
+        <div class="produce-card reveal" style="transition-delay:.1s">
+          <div class="produce-card-img-wrap">
+            <img class="produce-card-img"
+                 src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=700&q=80&auto=format"
+                 alt="Cattle in field" loading="lazy"/>
+          </div>
+          <div class="produce-card-body">
+            <span class="produce-emoji">🐄</span>
+            <h3>Livestock</h3>
+            <p>Free-range cattle, goats, and sheep raised on open pasture with natural feed, producing superior meat and dairy products.</p>
+          </div>
+        </div>
+        <div class="produce-card reveal" style="transition-delay:.2s">
+          <div class="produce-card-img-wrap">
+            <img class="produce-card-img"
+                 src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=700&q=80&auto=format"
+                 alt="Chickens on farm" loading="lazy"/>
+          </div>
+          <div class="produce-card-body">
+            <span class="produce-emoji">🥚</span>
+            <h3>Poultry &amp; Eggs</h3>
+            <p>Our hens roam freely and are fed all-grain, no-hormone diets — resulting in rich, golden-yolked eggs and tender, flavourful birds.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA strip -->
+  <section class="cta-strip">
+    <div class="cta-strip-bg"></div>
+    <div class="cta-strip-inner reveal">
+      <span class="eyebrow" style="color:rgba(250,247,239,.55);justify-content:center">
+        <span style="display:inline-block;width:20px;height:1.5px;background:var(--harvest);flex-shrink:0;margin-right:.5rem"></span>
+        Ready to taste the difference?
+      </span>
+      <h2 style="margin-top:.5rem">Fresh from the Field, <em>Straight to You</em></h2>
+      <p>Place an order, book a farm visit, or simply come say hello. We'd love to show you around.</p>
+      <div class="cta-strip-btns">
+        <button class="btn btn-harvest" onclick="goto('contact')">Contact Us Today</button>
+        <button class="btn btn-outline" style="border-color:rgba(250,247,239,.35);color:var(--cream)" onclick="goto('services')">All Services</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="footer-home"></footer>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     SERVICES PAGE
+═══════════════════════════════════════ -->
+<div class="page" id="page-services">
+
+  <section class="inner-hero">
+    <div class="inner-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600&q=75&auto=format')"></div>
+    <div class="inner-hero-content wrap">
+      <span class="eyebrow">What We Offer</span>
+      <h1 class="display-title" style="font-size:clamp(2.6rem,6vw,5rem)">Our Farm <em>Services</em></h1>
+      <p class="body-lead">
+        From the soil to your doorstep — Maysprings offers a complete range of farm services
+        built on three decades of expertise, passion, and respect for the land.
+      </p>
+    </div>
+  </section>
+
+  <section class="services-section">
+    <div class="wrap">
+      <span class="eyebrow">Services</span>
+      <h2 class="display-title">Cultivated with Care,<br><em>Delivered with Pride</em></h2>
+      <div class="services-grid">
+
+        <div class="service-card reveal">
+          <div class="service-card-img-wrap">
+            <img class="service-card-img"
+                 src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=900&q=80&auto=format"
+                 alt="Crop production" loading="lazy"/>
+          </div>
+          <div class="service-card-body">
+            <div class="service-icon">🌱</div>
+            <span class="tag" style="margin-bottom:.75rem">Year-Round</span>
+            <h3>Crop Production</h3>
+            <p>Over 200 acres of rotating seasonal crops — maize, cassava, yam, pepper, tomatoes, and dark leafy greens — grown using soil-regenerating techniques that have been refined across three generations of farming.</p>
+            <div class="service-card-footer">
+              <span class="tag">Natural · No-Till Options</span>
+              <button class="service-link" onclick="goto('contact')">
+                Enquire
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card reveal" style="transition-delay:.1s">
+          <div class="service-card-img-wrap">
+            <img class="service-card-img"
+                 src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=900&q=80&auto=format"
+                 alt="Livestock farming" loading="lazy"/>
+          </div>
+          <div class="service-card-body">
+            <div class="service-icon">🐄</div>
+            <span class="tag" style="margin-bottom:.75rem">Fresh &amp; Traceable</span>
+            <h3>Livestock Farming</h3>
+            <p>Our pasture-raised cattle, goats, and sheep graze on open land year-round. We supply premium beef, goat, and dairy products to households, processors, and restaurants — with full traceability from farm to table.</p>
+            <div class="service-card-footer">
+              <span class="tag">Hormone-Free · Pasture-Raised</span>
+              <button class="service-link" onclick="goto('contact')">
+                Enquire
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-card-img-wrap">
+            <img class="service-card-img"
+                 src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=900&q=80&auto=format"
+                 alt="Poultry" loading="lazy"/>
+          </div>
+          <div class="service-card-body">
+            <div class="service-icon">🐓</div>
+            <span class="tag" style="margin-bottom:.75rem">Free Range</span>
+            <h3>Poultry &amp; Egg Production</h3>
+            <p>Free-ranging chickens and turkeys are raised on balanced all-grain diets with no growth hormones. Available whole, dressed, or portioned — alongside crates of premium farm eggs for retail and wholesale buyers.</p>
+            <div class="service-card-footer">
+              <span class="tag">Retail &amp; Wholesale</span>
+              <button class="service-link" onclick="goto('contact')">
+                Enquire
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card reveal" style="transition-delay:.1s">
+          <div class="service-card-img-wrap">
+            <img class="service-card-img"
+                 src="https://images.unsplash.com/photo-1560493676-04071894b217?w=900&q=80&auto=format"
+                 alt="Produce sales" loading="lazy"/>
+          </div>
+          <div class="service-card-body">
+            <div class="service-icon">🛒</div>
+            <span class="tag" style="margin-bottom:.75rem">Direct Sales</span>
+            <h3>Fresh Produce Sales</h3>
+            <p>Buy direct from the farm at our on-site market stand, or place advance orders for bulk delivery. We partner with schools, hotels, and market co-ops to provide affordable, reliably fresh produce every week.</p>
+            <div class="service-card-footer">
+              <span class="tag">Bulk · Home Delivery</span>
+              <button class="service-link" onclick="goto('contact')">
+                Enquire
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-card-img-wrap">
+            <img class="service-card-img"
+                 src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=900&q=80&auto=format"
+                 alt="Farm tours" loading="lazy"/>
+          </div>
+          <div class="service-card-body">
+            <div class="service-icon">🚜</div>
+            <span class="tag" style="margin-bottom:.75rem">Book in Advance</span>
+            <h3>Farm Tours &amp; Education</h3>
+            <p>Open our gates for guided tours tailored to school groups, families, and agri-enthusiasts. Guests plant seeds, meet the animals, and learn first-hand about sustainable farming from the people who live it every day.</p>
+            <div class="service-card-footer">
+              <span class="tag">Groups Welcome</span>
+              <button class="service-link" onclick="goto('contact')">
+                Book a Tour
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card reveal" style="transition-delay:.1s">
+          <div class="service-card-img-wrap">
+            <img class="service-card-img"
+                 src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900&q=80&auto=format"
+                 alt="Consulting" loading="lazy"/>
+          </div>
+          <div class="service-card-body">
+            <div class="service-icon">📋</div>
+            <span class="tag" style="margin-bottom:.75rem">Expert Advice</span>
+            <h3>Agricultural Consulting</h3>
+            <p>Leverage 33+ years of on-the-ground expertise. We offer practical guidance for smallholder farmers on soil improvement, yield maximisation, pest control without chemicals, and seasonal planning.</p>
+            <div class="service-card-footer">
+              <span class="tag">1-on-1 · Group Sessions</span>
+              <button class="service-link" onclick="goto('contact')">
+                Enquire
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <section class="why-band">
+    <div class="wrap">
+      <div style="text-align:center">
+        <span class="eyebrow" style="justify-content:center"><span style="display:inline-block;width:20px;height:1.5px;background:var(--straw);margin-right:.5rem"></span>Why Choose Us</span>
+        <h2 class="display-title" style="text-align:center;margin-top:.25rem">The Maysprings <em>Difference</em></h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item reveal">
+          <span class="why-icon">🌿</span>
+          <h4>Naturally Grown</h4>
+          <p>Zero synthetic pesticides, no growth hormones, no GMO seeds. Our soil is our greatest asset and we protect it accordingly.</p>
+        </div>
+        <div class="why-item reveal" style="transition-delay:.1s">
+          <span class="why-icon">🤝</span>
+          <h4>Community First</h4>
+          <p>We partner with local co-ops, hire from the community, and reinvest in the region that has supported our family for decades.</p>
+        </div>
+        <div class="why-item reveal" style="transition-delay:.2s">
+          <span class="why-icon">♻️</span>
+          <h4>Built to Last</h4>
+          <p>Rainwater harvesting, solar cold storage, composting, and crop rotation — sustainable choices that protect tomorrow's harvest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="footer-services"></footer>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     CONTACT PAGE
+═══════════════════════════════════════ -->
+<div class="page" id="page-contact">
+
+  <section class="inner-hero">
+    <div class="inner-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600&q=75&auto=format')"></div>
+    <div class="inner-hero-content wrap">
+      <span class="eyebrow">Reach Out</span>
+      <h1 class="display-title" style="font-size:clamp(2.6rem,6vw,5rem)">Let's <em>Connect</em></h1>
+      <p class="body-lead">
+        Whether you'd like to place a produce order, book a farm tour, or simply ask a question —
+        we're always happy to hear from you.
+      </p>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="wrap">
+      <div class="contact-grid">
+
+        <!-- Info -->
+        <div class="reveal">
+          <h3>Get in Touch</h3>
+          <p class="body-lead" style="font-size:1rem;margin-top:.5rem;margin-bottom:2rem">
+            Our team typically responds within 24 hours on business days.
+          </p>
+
+          <div class="info-block">
+            <div class="info-icon">📞</div>
+            <div>
+              <span class="info-label">Phone</span>
+              <span class="info-value">+234 803 456 7890</span>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">✉️</div>
+            <div>
+              <span class="info-label">Email</span>
+              <span class="info-value">hello@harvestandroot.ng</span>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">📍</div>
+            <div>
+              <span class="info-label">Farm Location</span>
+              <span class="info-value">12 Farmstead Lane, Ikorodu, Lagos State, Nigeria</span>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">🕐</div>
+            <div>
+              <span class="info-label">Open Hours</span>
+              <span class="info-value">Mon – Sat · 7:00 AM – 6:00 PM</span>
+            </div>
+          </div>
+
+          <hr class="rule" style="margin-top:2rem"/>
+          <p style="font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin-bottom:.75rem">Follow Along</p>
+          <div class="social-strip">
+            <button class="social-btn" title="Facebook">f</button>
+            <button class="social-btn" title="Instagram">in</button>
+            <button class="social-btn" title="Twitter/X">𝕏</button>
+            <button class="social-btn" title="WhatsApp">W</button>
+            <button class="social-btn" title="YouTube">▶</button>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="reveal" style="transition-delay:.15s">
+          <div class="contact-form-box">
+            <h3>Send a Message</h3>
+            <p class="form-desc">Fill in the form below and we'll get back to you shortly.</p>
+
+            <div id="contactForm">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="cfirst">First Name</label>
+                  <input type="text" id="cfirst" placeholder="Adaeze"/>
+                </div>
+                <div class="form-group">
+                  <label for="clast">Last Name</label>
+                  <input type="text" id="clast" placeholder="Okonkwo"/>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cemail">Email Address</label>
+                <input type="email" id="cemail" placeholder="adaeze@example.com"/>
+              </div>
+              <div class="form-group">
+                <label for="ctopic">What can we help with?</label>
+                <select id="ctopic">
+                  <option value="">Choose a topic…</option>
+                  <option>Produce Order</option>
+                  <option>Farm Tour Booking</option>
+                  <option>Livestock Inquiry</option>
+                  <option>Agricultural Consulting</option>
+                  <option>General Question</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cmsg">Your Message</label>
+                <textarea id="cmsg" placeholder="Tell us more about what you're looking for…"></textarea>
+              </div>
+              <button class="btn btn-green form-submit" onclick="submitForm()">
+                Send Message &nbsp;→
+              </button>
+            </div>
+
+            <div class="form-success" id="formSuccess">
+              <span class="success-icon">🌾</span>
+              <h4>Message Received!</h4>
+              <p>Thank you for reaching out. A member of our team will be in touch within 24 hours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section class="map-section">
+    <div class="wrap">
+      <div class="map-header">
+        <span class="eyebrow">Find the Farm</span>
+        <h2 class="display-title">Come <em>Visit Us</em></h2>
+      </div>
+      <div class="map-frame reveal">
+        <div class="map-overlay">
+          <div class="map-pin-icon">📍</div>
+          <div class="map-pin-label">
+            <strong>Harvest &amp; Root Farm</strong>
+            <span>Ikorodu, Lagos State, Nigeria</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="footer-contact"></footer>
+</div>
+
+
+<!-- ═══════════════ FOOTER TEMPLATE ═══════════════ -->
+<template id="footerTpl">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:.75rem">
+          <div class="logo-mark" style="background:var(--moss)">🌾</div>
+          <span class="logo-name">
+            Harvest &amp; Root
+            <small>Farm &amp; Produce · Est. 1991</small>
+          </span>
+        </div>
+        <p>Feeding families with food grown the right way — naturally, sustainably, and with deep care for the land and the people it nourishes.</p>
+        <div class="social-strip">
+          <button class="social-btn" style="border-color:rgba(250,247,239,.15);color:rgba(250,247,239,.45)">f</button>
+          <button class="social-btn" style="border-color:rgba(250,247,239,.15);color:rgba(250,247,239,.45)">in</button>
+          <button class="social-btn" style="border-color:rgba(250,247,239,.15);color:rgba(250,247,239,.45)">𝕏</button>
+          <button class="social-btn" style="border-color:rgba(250,247,239,.15);color:rgba(250,247,239,.45)">W</button>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Navigation</p>
+        <ul class="footer-links">
+          <li><button onclick="goto('home')">Home</button></li>
+          <li><button onclick="goto('services')">Services</button></li>
+          <li><button onclick="goto('contact')">Contact</button></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Contact</p>
+        <ul class="footer-links">
+          <li><span>+234 803 456 7890</span></li>
+          <li><span>hello@harvestandroot.ng</span></li>
+          <li><span>Ikorodu, Lagos, Nigeria</span></li>
+          <li><span>Mon–Sat · 7am – 6pm</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Harvest &amp; Root Farm · All rights reserved</p>
+      <p>Grown with intention · Delivered with care 🌿</p>
+    </div>
+  </div>
+</template>
+
+
+<script>
+/* ── Footer injection ── */
+const ftpl = document.getElementById('footerTpl').innerHTML;
+['footer-home','footer-services','footer-contact'].forEach(id => {
+  document.getElementById(id).innerHTML = ftpl;
+});
+
+/* ── Navigation ── */
+function goto(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  ['home','services','contact'].forEach(id => {
+    const btn = document.getElementById('nav-' + id);
+    if (btn) btn.classList.toggle('active', id === page);
+  });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  setTimeout(observeAll, 80);
+}
+
+/* ── Mobile menu ── */
+function toggleMobile() {
+  const btn = document.getElementById('burgerBtn');
+  const nav = document.getElementById('mobileNav');
+  btn.classList.toggle('open');
+  nav.classList.toggle('open');
+}
+
+/* ── Header scroll effect ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('siteHeader')
+    .classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+/* ── Reveal on scroll ── */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+function observeAll() {
+  document.querySelectorAll('.page.active .reveal').forEach(el => {
+    el.classList.remove('in');
+    io.observe(el);
+  });
+}
+observeAll();
+
+/* ── Contact form ── */
+function submitForm() {
+  const first = document.getElementById('cfirst').value.trim();
+  const email = document.getElementById('cemail').value.trim();
+  const msg   = document.getElementById('cmsg').value.trim();
+  if (!first || !email || !msg) {
+    const fields = document.querySelectorAll('#contactForm input, #contactForm textarea');
+    fields.forEach(f => {
+      if (!f.value.trim()) {
+        f.style.borderColor = 'var(--clay)';
+        f.style.boxShadow = '0 0 0 3px rgba(160,98,42,.15)';
+        setTimeout(() => { f.style.borderColor = ''; f.style.boxShadow = ''; }, 2000);
+      }
+    });
+    return;
+  }
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display  = 'block';
+}
+</script>
+</body>
+</html>
