@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KYC Document Fetcher</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-base:       #0d1117;
+      --bg-surface:    #161b22;
+      --bg-elevated:   #1c2230;
+      --border:        #30363d;
+      --accent:        #4f8ef7;
+      --text-primary:  #e6edf3;
+      --text-secondary:#8b949e;
+      --text-muted:    #484f58;
+      --success:       #3fb950;
+      --error:         #f85149;
+      --radius-sm:     8px;
+      --radius-lg:     16px;
+      --shadow-card:   0 8px 32px rgba(0,0,0,0.45);
+      --transition:    0.2s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    html, body { height: 100%; }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+      background-image: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(79,142,247,0.10) 0%, transparent 70%);
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px 44px 44px;
+      width: 100%;
+      max-width: 540px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(79,142,247,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .header-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #4f8ef7 0%, #2962c4 100%);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(79,142,247,0.35);
+    }
+
+    .header-icon svg { width: 22px; height: 22px; fill: #fff; }
+
+    .header-text h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .header-text p {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 28px;
+    }
+
+    /* ── Form group ── */
+    .form-group { margin-bottom: 20px; }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px 12px 40px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-family: 'Courier New', monospace;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    input[type="text"]::placeholder {
+      color: var(--text-muted);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79,142,247,0.15);
+    }
+
+    /* ── Button ── */
+    button {
+      width: 100%;
+      padding: 13px 20px;
+      background: linear-gradient(135deg, var(--accent) 0%, #3a7ae0 100%);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      letter-spacing: 0.01em;
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.08), transparent);
+      pointer-events: none;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(79,142,247,0.40);
+      filter: brightness(1.06);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(79,142,247,0.30);
+      filter: brightness(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Result area ── */
+    #result {
+      margin-top: 24px;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-box {
+      padding: 18px 20px;
+      border: 1px solid;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .result-box.loading { background: rgba(79,142,247,0.07); border-color: rgba(79,142,247,0.25); }
+    .result-box.success { background: rgba(63,185,80,0.07);  border-color: rgba(63,185,80,0.30); }
+    .result-box.error   { background: rgba(248,81,73,0.07);  border-color: rgba(248,81,73,0.30); }
+
+    .result-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .result-box.success .result-icon { background: rgba(63,185,80,0.15);  color: var(--success); }
+    .result-box.error   .result-icon { background: rgba(248,81,73,0.15);  color: var(--error); }
+    .result-box.loading .result-icon { background: rgba(79,142,247,0.15); color: var(--accent); }
+
+    .result-content { flex: 1; min-width: 0; }
+
+    .result-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .result-box.success .result-title { color: var(--success); }
+    .result-box.error   .result-title { color: var(--error); }
+    .result-box.loading .result-title { color: var(--accent); }
+
+    .result-message {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    /* Download link */
+    .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 9px 16px;
+      background: var(--success);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      transition: filter var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .download-link:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(63,185,80,0.35);
+    }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="header">
+    <div class="header-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 13H8v-2h3v2zm0-4H8V8h3v2zm4 4h-3v-2h3v2zm0-4h-3V8h3v2z"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>KYC Document Fetcher</h1>
+      <p>Secure identity document retrieval portal</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="form-group">
+    <label for="filePath">File Path</label>
+    <div class="input-wrapper">
+      <span class="input-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M10 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2h-8l-2-2z"/>
+        </svg>
+      </span>
+      <input
+        type="text"
+        id="filePath"
+        placeholder="kyc_mock_data/mock_kyc_user_001.zip"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </div>
+  </div>
+
+  <button id="fetchBtn" onclick="fetchDocument()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M19 9h-4V3H9v6H5l7 7 7-7zm-8 2V5h2v6h1.17L12 13.17 9.83 11H11zm-6 7h14v2H5v-2z"/>
+    </svg>
+    Fetch Document
+  </button>
+
+  <div id="result"></div>
+
+  <div class="footer">Requests are routed through your configured EC2 endpoint</div>
+</div>
+
+<script>
+  // ← Replace with your actual EC2 IP address
+  const EC2_IP = 'YOUR_EC2_IP';
+
+  async function fetchDocument() {
+    const input   = document.getElementById('filePath');
+    const btn     = document.getElementById('fetchBtn');
+    const rawPath = input.value.trim();
+
+    if (!rawPath) {
+      showResult('error', 'Missing File Path', 'Please enter a valid file path before fetching.');
+      return;
+    }
+
+    const encodedPath = rawPath.split('/').map(encodeURIComponent).join('/');
+    const url = `http://${EC2_IP}:5000/kyc/${encodedPath}`;
+
+    btn.disabled = true;
+    btn.innerHTML = `<div class="spinner"></div> Fetching…`;
+    showResult('loading', 'Fetching Document',
+      `Contacting server for <code style="font-family:monospace;font-size:0.85em">${escapeHtml(rawPath)}</code>…`);
+
+    try {
+      const response = await fetch(url);
+      const data = await response.json();
+
+      if (!response.ok) {
+        const msg = data.error || data.message || `Server returned status ${response.status}.`;
+        showResult('error', `Error ${response.status}`, escapeHtml(msg));
+        return;
+      }
+
+      if (data.download_url) {
+        showResult('success', 'Document Ready',
+          `Your KYC document was retrieved successfully.<br><br>
+          <a class="download-link" href="${escapeHtml(data.download_url)}" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 9h-4V3H9v6H5l7 7 7-7zm-8 2V5h2v6h1.17L12 13.17 9.83 11H11zm-6 7h14v2H5v-2z"/>
+            </svg>
+            Download Document
+          </a>`
+        );
+      } else {
+        showResult('error', 'Unexpected Response',
+          'The server did not return a download URL. Check the API response format.');
+      }
+
+    } catch (err) {
+      const isNetwork = (err instanceof TypeError);
+      showResult(
+        'error',
+        isNetwork ? 'Network Error' : 'Unexpected Error',
+        isNetwork
+          ? `Could not reach the server at <code style="font-family:monospace;font-size:0.85em">${escapeHtml(EC2_IP)}:5000</code>. Verify the server is running and the IP is correct.`
+          : escapeHtml(err.message)
+      );
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19 9h-4V3H9v6H5l7 7 7-7zm-8 2V5h2v6h1.17L12 13.17 9.83 11H11zm-6 7h14v2H5v-2z"/>
+        </svg>
+        Fetch Document`;
+    }
+  }
+
+  function showResult(type, title, message) {
+    const icons = {
+      loading: `<div class="spinner" style="border-color:rgba(79,142,247,0.3);border-top-color:#4f8ef7"></div>`,
+      success: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`,
+      error:   `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>`,
+    };
+
+    const el = document.getElementById('result');
+    // Re-trigger animation
+    el.style.animation = 'none';
+    el.offsetHeight; // reflow
+    el.style.animation = '';
+
+    el.innerHTML = `
+      <div class="result-box ${type}">
+        <div class="result-icon">${icons[type]}</div>
+        <div class="result-content">
+          <div class="result-title">${title}</div>
+          <div class="result-message">${message}</div>
+        </div>
+      </div>`;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  document.getElementById('filePath').addEventListener('keydown', e => {
+    if (e.key === 'Enter') fetchDocument();
+  });
+</script>
+
+</body>
+</html>
